@@ -1,25 +1,7 @@
 /**
  * FILE: frontend/src/games/ludo/constants.js
- * PURPOSE: Board layout, coordinates, track path, safe squares, and color maps
- *          for the standard 15x15 Ludo board.
- *
- * BOARD COORDINATE SYSTEM:
- *   Grid is 15 rows x 15 columns (indices 0 to 14).
- *   - Red Yard (Top-Left): rows 0..5, cols 0..5
- *   - Green Yard (Top-Right): rows 0..5, cols 9..14
- *   - Yellow Yard (Bottom-Right): rows 9..14, cols 9..14
- *   - Blue Yard (Bottom-Left): rows 9..14, cols 0..5
- *   - Center Home: rows 6..8, cols 6..8
- *
- * OUTER TRACK (52 squares, 0..51):
- *   Player Starts:
- *     Red (0)   -> row 6, col 1 (global pos 0)
- *     Green (1) -> row 1, col 8 (global pos 13)
- *     Yellow (2)-> row 8, col 13 (global pos 26)
- *     Blue (3)  -> row 13, col 6 (global pos 39)
- *
- * SAFE SQUARES (outer track global positions):
- *   [0, 8, 13, 21, 26, 34, 39, 47]
+ * PURPOSE: Authoritative board layout, coordinates, track path, safe squares,
+ *          and 3D ceramic/tabletop material palettes for Ludo.
  */
 
 export const BOARD_SIZE = 15
@@ -27,10 +9,53 @@ export const BOARD_SIZE = 15
 export const COLORS = ['red', 'green', 'yellow', 'blue']
 
 export const COLOR_HEX = {
-  red:    '#d9482b',
-  green:  '#059669',
-  yellow: '#d97706',
-  blue:   '#3b6e8c',
+  red:    '#dc4a38',
+  green:  '#109e6b',
+  yellow: '#e59a1a',
+  blue:   '#2e78b8',
+}
+
+export const COLOR_PALETTES = {
+  red: {
+    name: 'Crimson',
+    solid: '#dc4a38',
+    highlight: '#f27968',
+    deep: '#8b2115',
+    rim: 'rgba(242, 121, 104, 0.55)',
+    glow: 'rgba(220, 74, 56, 0.35)',
+    tint: 'rgba(220, 74, 56, 0.14)',
+    text: '#fca5a5',
+  },
+  green: {
+    name: 'Emerald',
+    solid: '#109e6b',
+    highlight: '#38d399',
+    deep: '#06573b',
+    rim: 'rgba(56, 211, 153, 0.55)',
+    glow: 'rgba(16, 158, 107, 0.35)',
+    tint: 'rgba(16, 158, 107, 0.14)',
+    text: '#6ee7b7',
+  },
+  yellow: {
+    name: 'Amber',
+    solid: '#e59a1a',
+    highlight: '#fbbf24',
+    deep: '#8e5504',
+    rim: 'rgba(251, 191, 36, 0.55)',
+    glow: 'rgba(229, 154, 26, 0.35)',
+    tint: 'rgba(229, 154, 26, 0.14)',
+    text: '#fde68a',
+  },
+  blue: {
+    name: 'Cobalt',
+    solid: '#2e78b8',
+    highlight: '#63a9e6',
+    deep: '#16436b',
+    rim: 'rgba(99, 169, 230, 0.55)',
+    glow: 'rgba(46, 120, 184, 0.35)',
+    tint: 'rgba(46, 120, 184, 0.14)',
+    text: '#93c5fd',
+  },
 }
 
 export const PLAYER_STARTS = [0, 13, 26, 39]
@@ -98,10 +123,7 @@ export const BOARD_PATH = [
   { row: 6, col: 0 },
 ]
 
-/**
- * Private home columns for each color (steps 51 to 55).
- * 5 squares per color leading to the center home triangle.
- */
+/** Private home columns for each color (steps 51 to 55). */
 export const HOME_COLUMNS = {
   red: [
     { row: 7, col: 1 },
@@ -133,10 +155,7 @@ export const HOME_COLUMNS = {
   ],
 }
 
-/**
- * Yard base circles for each color (steps = -1).
- * 4 piece slot positions per yard.
- */
+/** Yard base sockets for each color (steps = -1). */
 export const HOME_BASE_POSITIONS = {
   red: [
     { row: 1.5, col: 1.5 },

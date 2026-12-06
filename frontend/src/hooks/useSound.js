@@ -27,7 +27,7 @@
  *   Do NOT try to work around this.
  */
 
-import { useMemo, useEffect, useRef } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 import { Howl } from 'howler'
 import { getSoundEnabled } from '../utils/localStorage'
 
@@ -60,10 +60,10 @@ export function useSound(game) {
     }
   }, [game])
 
-  // play(key) — safe to call even if sound is disabled or file not loaded
-  return function play(key) {
+  // play(key) — memoized so consumers can safely list it in effect dependencies
+  return useCallback((key) => {
     if (!getSoundEnabled()) return
     const howl = soundsRef.current[key]
     if (howl) howl.play()
-  }
+  }, [])
 }

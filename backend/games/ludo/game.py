@@ -54,6 +54,13 @@ class LudoGame(BaseGame):
     # ── BaseGame interface ────────────────────────────────────────────────────
 
     def initialize(self) -> dict:
+        # 2 players sit diagonally (Red Top-Left vs Yellow Bottom-Right);
+        # 3 players occupy Red, Green, Yellow; 4 players fill all 4 corners.
+        if len(self.players) == 2:
+            assigned_colors = [0, 2]
+        else:
+            assigned_colors = [i % 4 for i in range(len(self.players))]
+
         self._state = {
             "current_player_index": 0,
             "phase": "roll",
@@ -62,12 +69,12 @@ class LudoGame(BaseGame):
             "players": [
                 {
                     "name": p.name,
-                    "color_index": p.color_index,
+                    "color_index": assigned_colors[idx],
                     "pieces": [{"id": i, "steps": -1} for i in range(constants.NUM_PIECES)],
                     "pieces_home": 0,
                     "is_finished": False,
                 }
-                for p in self.players
+                for idx, p in enumerate(self.players)
             ],
         }
         return self._state
